@@ -1,6 +1,6 @@
 """
 Music Playlist Engine
-Data Structures and Algorithms Mini-Project
+DSA Asssignment 2
 
 Implements singly, doubly, and circular singly linked playlists from scratch.
 No built-in collection is used to implement playlist storage or navigation.
@@ -482,9 +482,9 @@ def print_playlist(label, playlist):
 
 def demo():
     songs = [
-        Song(101, "Song A", "Artist A", "Album A", 180),
-        Song(102, "Song B", "Artist B", "Album B", 240),
-        Song(103, "Song C", "Artist C", "Album C", 200),
+        Song(101, "Body to body", "BTS", "ARIRANG", 180),
+        Song(102, "Love Is Blind", "Jungkook", "single", 240),
+        Song(103, "fri(end)s", "V", "Layover", 200),
     ]
 
     playlists = [
@@ -501,19 +501,19 @@ def demo():
     singly = playlists[0][1]
     singly.next_song()
     singly.next_song()
-    singly.next_song()  # at the tail: reports boundary, remains on C
+    singly.next_song()  # at the tail: reports boundary, remains on #3
 
     doubly = playlists[1][1]
-    doubly.next_song()      # B
-    doubly.next_song()      # C
-    doubly.previous_song()  # B
+    doubly.next_song()      # 2
+    doubly.next_song()      # 3
+    doubly.previous_song()  # 2
 
     circular = playlists[2][1]
     circular.next_song()
     circular.next_song()
-    circular.next_song()  # returns to A
+    circular.next_song()  # returns to #1
 
-    print("\nREQUIRED EXAMPLE: SELECT B, DELETE B, THEN REVERSE")
+    print("\nREQUIRED EXAMPLE: SELECT #2, DELETE #2, THEN REVERSE")
     for label, playlist_class in [
         ("Singly", SinglyLinkedPlaylist),
         ("Doubly", DoublyLinkedPlaylist),
@@ -522,9 +522,9 @@ def demo():
         example = playlist_class()
         for song in songs:
             example.add_song(song)
-        example.next_song()  # select B before deleting it
+        example.next_song()  # select #2 before deleting it
         example.remove_song(102)
-        print_playlist(f"{label}: after deleting B", example)
+        print_playlist(f"{label}: after deleting #2", example)
         example.reverse_playlist()
         print_playlist(f"{label}: after reversing", example)
 
