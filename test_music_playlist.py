@@ -6,9 +6,9 @@ from music_playlist import (
 
 def sample_songs():
     return [
-        Song(101, "Song A", "Artist A", "Album A", 180),
-        Song(102, "Song B", "Artist B", "Album B", 240),
-        Song(103, "Song C", "Artist C", "Album C", 200),
+        Song(101, "Body to body", "BTS", "ARIRANG", 180),
+        Song(102, "Love Is Blind", "Jungkook", "single", 240),
+        Song(103, "Fri(end)s", "V", "Layover", 200),
     ]
 
 class PlaylistTests(unittest.TestCase):
@@ -25,7 +25,7 @@ class PlaylistTests(unittest.TestCase):
                 playlist.add_song(song)
             self.assertEqual(self.ids(playlist), [101, 102, 103])
             self.assertEqual(playlist.total_duration(), 620)
-            playlist.next_song()  # select B, as in the assignment example
+            playlist.next_song()  # select #2
             self.assertTrue(playlist.remove_song(102))
             self.assertEqual(self.ids(playlist), [101, 103])
             self.assertEqual(playlist.current_song().song_id, 103)
@@ -48,7 +48,7 @@ class PlaylistTests(unittest.TestCase):
         for playlist in self.variants():
             for song in sample_songs():
                 playlist.add_song(song)
-            self.assertEqual(len(playlist.search_song("sOnG b")), 1)
+            self.assertEqual(len(playlist.search_song("sOnG #2")), 1)
             self.assertEqual(playlist.total_duration(), 620)
 
     def test_duplicate_and_bad_duration(self):
